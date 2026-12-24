@@ -95,7 +95,7 @@ Demo accounts and sample shipment data are automatically initialized when the ap
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sufyanimran5454/Logistics-React-App.git
 ```
 
 ### 2. Open the Project
