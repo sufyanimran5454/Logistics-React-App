@@ -1,0 +1,11 @@
+import {createContext,useContext,useEffect,useReducer} from "react";import {storage} from "../services/storage";
+const ShipmentContext=createContext();
+const initial={shipments:[],filterStatus:"All",searchQuery:"",isLoading:true};
+function reducer(s,a){switch(a.type){case "SET_SHIPMENTS":return {...s,shipments:a.shipments,isLoading:false};case "ADD_SHIPMENT":return {...s,shipments:[a.shipment,...s.shipments]};case "UPDATE_STATUS":return {...s,shipments:s.shipments.map(x=>x.id===a.id?{...x,status:a.status,history:[...(x.history||[]),{status:a.status,note:a.note,date:new Date().toISOString()}]}:x)};case "CANCEL_SHIPMENT":return {...s,shipments:s.shipments.map(x=>x.id===a.id&&x.status==="Pending"?{...x,status:"Cancelled",history:[...(x.history||[]),{status:"Cancelled",note:"Cancelled by customer",date:new Date().toISOString()}]}:x)};case "DELETE_SHIPMENT":return {...s,shipments:s.shipments.filter(x=>x.id!==a.id)};case "SET_FILTER":return {...s,filterStatus:a.value};case "SET_SEARCH":return {...s,searchQuery:a.value};default:return s;}}
+export function ShipmentProvider({children}){const [state,dispatch]=useReducer(reducer,initial);useEffect(()=>dispatch({type:"SET_SHIPMENTS",shipments:storage.shipments()}),[]);
+ const addShipment=x=>{const next=[x,...storage.shipments()];storage.saveShipments(next);dispatch({type:"ADD_SHIPMENT",shipment:x});};
+ const updateStatus=(id,status,note)=>{const next=state.shipments.map(x=>x.id===id?{...x,status,history:[...(x.history||[]),{status,note,date:new Date().toISOString()}]}:x);storage.saveShipments(next);dispatch({type:"UPDATE_STATUS",id,status,note});};
+ const cancelShipment=id=>{const next=state.shipments.map(x=>x.id===id&&x.status==="Pending"?{...x,status:"Cancelled",history:[...(x.history||[]),{status:"Cancelled",note:"Cancelled by customer",date:new Date().toISOString()}]}:x);storage.saveShipments(next);dispatch({type:"CANCEL_SHIPMENT",id});};
+ const deleteShipment=id=>{const next=state.shipments.filter(x=>x.id!==id);storage.saveShipments(next);dispatch({type:"DELETE_SHIPMENT",id});};
+ return <ShipmentContext.Provider value={{...state,addShipment,updateStatus,cancelShipment,deleteShipment,setFilter:v=>dispatch({type:"SET_FILTER",value:v}),setSearch:v=>dispatch({type:"SET_SEARCH",value:v})}}>{children}</ShipmentContext.Provider>;}
+export const useShipments=()=>useContext(ShipmentContext);

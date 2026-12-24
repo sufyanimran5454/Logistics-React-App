@@ -1,0 +1,1 @@
+import {Navigate} from "react-router-dom";import {useAuth} from "../../context/AuthContext";export default function PublicRoute({children}){const {isAuthenticated,user,isLoading}=useAuth();if(isLoading)return <div className="loading">Loading SwiftShip…</div>;return isAuthenticated?<Navigate to={user.role==="admin"?"/admin":"/dashboard"} replace/>:children;}

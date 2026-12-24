@@ -1,0 +1,1 @@
+const steps=["Pending","Picked Up","In Transit","Out for Delivery","Delivered"];export default function TrackingStepper({status}){const current=steps.indexOf(status);return <div className="stepper">{steps.map((s,i)=><div className={`step ${i<=current?"done":""}`} key={s}><span className="step-dot">{i<current?"✓":i+1}</span><small>{s}</small></div>)}</div>}

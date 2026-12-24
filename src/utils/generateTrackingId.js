@@ -1,0 +1,1 @@
+export function generateTrackingId(){ return `SW-${Math.random().toString(36).slice(2,5).toUpperCase()}-${Date.now().toString().slice(-6)}`; }

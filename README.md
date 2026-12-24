@@ -1,212 +1,84 @@
-# 🚚 SwiftShip Logistics & Delivery Web Application
+# SwiftShip Logistics 🚚
 
-SwiftShip is a modern, responsive logistics and parcel delivery web application built using React.js and JavaScript. It provides a simple and efficient platform for customers to book shipments, calculate delivery prices, and track parcels, while administrators can manage shipments and monitor delivery operations.
+A responsive React + Vite logistics startup web app for parcel booking, shipment tracking, customer self-service, and admin dispatch management.
 
-## 🌟 Project Overview
+## Product Vision & USP
+SwiftShip is designed for individuals and small online sellers who want simple parcel booking and clear delivery progress without a complicated courier workflow. Its unique selling points are upfront shipping estimates, an easy-to-follow public tracking timeline, and a compact seller-friendly dashboard.
 
-SwiftShip aims to simplify the parcel delivery experience with a user-friendly interface, transparent shipping prices, and real-time-style shipment status tracking.
+## Features
+- React + Vite + JavaScript, React Router
+- Context API + `useReducer` for authentication and shipment state
+- Public, private, and admin-only route guards
+- LocalStorage persistence for accounts, session, and shipments
+- Customer registration/login, shipment booking, price calculator, generated tracking IDs
+- Customer shipment list, status filters/search, pending cancellation
+- Public parcel tracking timeline with private customer data hidden
+- Admin summary cards, dispatch status and note updates, shipment deletion
+- Responsive layout for desktop, tablet, and mobile
 
-Inspired by logistics services like TCS and DHL, SwiftShip introduces a custom startup vision focused on easy shipping management, small business support, and customer convenience.
+## Demo credentials
+**Customer**
+- Email: `customer@swiftship.demo`
+- Password: `Customer123!`
 
-## ✨ Features
+**Admin**
+- Email: `admin@swiftship.demo`
+- Password: `Admin123!`
 
-### 🔐 Authentication
-- Customer registration and login
-- Logout functionality
-- Persistent login sessions
-- Protected routes
-- Public and private routing
-- Role-based access control for customers and administrators
+Demo accounts and a sample tracking record are seeded automatically on first launch.
 
-### 📦 Shipment Booking
-- Create new shipment bookings
-- Enter sender and receiver information
-- Select pickup and delivery cities
-- Specify parcel weight and category
-- Choose Standard or Express delivery
-- Automatically calculate shipping prices
-- Generate unique tracking IDs
-
-### 👤 Customer Dashboard
-- View personal shipment history
-- Monitor shipment statuses
-- Search shipments by tracking ID or destination
-- Filter shipments by status
-- Cancel pending shipments
-- View shipping costs and shipment details
-
-### 📍 Parcel Tracking
-- Public shipment tracking
-- Search parcels using tracking IDs
-- Visual shipment status timeline
-- View shipment activity history
-- Track progress from booking to delivery
-
-### 🛠️ Admin Dispatch Panel
-- View all shipment records
-- Monitor total shipments and revenue
-- View pending and in-transit parcels
-- Update shipment statuses
-- Add dispatch notes
-- Delete shipment records
-- Manage delivery operations
-
-### 💾 Data Persistence
-- LocalStorage-based data storage
-- Persistent user sessions
-- Saved shipment records
-- Context API for global state management
-- useReducer for structured state updates
-
-### 📱 Responsive Design
-- Modern logistics startup interface
-- Responsive desktop, tablet, and mobile layouts
-- Dashboard cards and shipment tables
-- Mobile-friendly navigation
-- Custom UI with smooth interactions
-
-## 🧰 Tech Stack
-
-- React.js
-- JavaScript (ES6+)
-- Vite
+## Tech Stack
+- React 18, Vite, JavaScript
 - React Router DOM
-- Context API
-- useReducer
-- LocalStorage
-- Tailwind CSS
-- Custom CSS
-- Lucide React Icons
+- Context API + useReducer
+- Tailwind CSS setup + custom responsive CSS
+- LocalStorage (no backend required for this demo)
+- Lucide React icons
 
-## 🔑 Demo Credentials
+## Getting started
+1. Install Node.js LTS.
+2. Download or clone this repository.
+3. Open the project folder in VS Code / terminal.
+4. Install dependencies:
 
-### Customer Account
-- **Email:** customer@swiftship.demo
-- **Password:** Customer123!
+   ```bash
+   npm install
+   ```
 
-### Admin Account
-- **Email:** admin@swiftship.demo
-- **Password:** Admin123!
+5. Start the development server:
 
-Demo accounts and sample shipment data are automatically initialized when the application starts.
+   ```bash
+   npm run dev
+   ```
 
-## 🚀 Installation and Setup
+6. Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/sufyanimran5454/Logistics-React-App.git
-```
-
-### 2. Open the Project
-
-```bash
-cd swiftship-logistics
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Start Development Server
-
-```bash
-npm run dev
-```
-
-### 5. Open in Browser
-
-Visit the localhost URL provided by Vite, usually:
-
-```text
-http://localhost:5173
-```
-
-## 🏗️ Production Build
-
-To create a production-ready build:
-
+## Build and deploy
 ```bash
 npm run build
-```
-
-To preview the production build:
-
-```bash
 npm run preview
 ```
+Deploy the project folder/repository to Vercel or Netlify. Vercel's framework preset can be set to **Vite** with build command `npm run build` and output directory `dist`.
 
-## 🌐 Live Deployment
+## Screenshots
+Add your own screenshots here after running the app:
+- Landing page
+- Customer dashboard
+- Booking form / live price
+- Public tracking timeline
+- Admin dispatch panel
 
-The application can be deployed using Vercel.
+## Price calculation
+Sample demo pricing: base fee + weight fee + category surcharge, multiplied by an Express factor. Update `src/utils/priceCalculator.js` to customize the rates.
 
-1. Upload the project to GitHub.
-2. Visit https://vercel.com
-3. Import your GitHub repository.
-4. Select Vite as the framework.
-5. Set the build command to `npm run build`.
-6. Set the output directory to `dist`.
-7. Click Deploy.
+## Important demo limitation
+This assignment version uses browser LocalStorage. It is suitable for a class demo, but data is local to each browser and demo passwords are stored locally. For production, replace the storage/auth service with Firebase or Supabase and add secure server-side authorization.
 
-## 🗺️ Application Routes
-
-| Route | Description |
-|---|---|
-| `/` | Public landing page |
-| `/track` | Public parcel tracking |
-| `/track/:trackingId` | Track a specific shipment |
-| `/login` | User login |
-| `/register` | Customer registration |
-| `/dashboard` | Customer shipment dashboard |
-| `/dashboard/new` | Create a shipment |
-| `/admin` | Admin dispatch panel |
-| `*` | 404 Not Found page |
-
-## 💡 Product Vision & Unique Selling Proposition
-
-SwiftShip focuses on making logistics simple, transparent, and accessible for individuals and small online businesses.
-
-### Our USP
-- Simple shipment booking experience
-- Transparent shipping price calculation
-- Easy-to-use parcel tracking timeline
-- Customer-focused shipment dashboard
-- Small business-friendly delivery management
-- Dedicated admin dispatch management
-
-## 🔮 Future Improvements
-
-- Firebase or Supabase authentication
-- Cloud-based shipment database
-- Real-time parcel tracking
-- Email and SMS delivery notifications
-- Google Maps integration
-- Courier and delivery staff management
-- Shipment invoice generation
-- Online payment integration
-- Advanced analytics and reporting
-- Multi-branch logistics operations
-
-## ⚠️ Project Limitations
-
-This version uses LocalStorage for authentication and data persistence. It is intended for educational purposes and demonstration.
-
-Data is stored locally in the browser and is not shared across devices. Demo passwords are stored locally, so this implementation is not suitable for production authentication.
-
-A secure backend with Firebase, Supabase, or another database service is recommended for a real-world deployment.
-
-## 👨‍💻 Developer
-
-**SwiftShip Logistics**
-
-Developed as a React.js logistics startup web application project.
-
-## 📄 License
-
-This project is created for educational and portfolio purposes. You may customize and extend it for your own learning and development.
-
----
-
-**SwiftShip — Delivering a better experience, one parcel at a time.** 🚚
+## Routes
+- `/` — Home
+- `/track` and `/track/:trackingId` — Public tracking
+- `/login`, `/register` — Guest auth pages
+- `/dashboard` — Customer shipment dashboard
+- `/dashboard/new` — Shipment booking
+- `/admin` — Admin dispatch panel
+- `*` — 404 page
